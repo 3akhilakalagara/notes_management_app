@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h1>Welcome, {{ session['username'] }} 👋</h1>
+    <p class="subtitle">Manage all your notes easily from one place.</p>
+
+    <div class="dashboard-buttons">
+        <a href="{{ url_for('add_note') }}" class="btn-primary">➕ Add Note</a>
+        <a href="{{ url_for('view_notes') }}" class="btn-secondary">📖 View Notes</a>
+    </div>
+
+    
+</div>
+
+<style>
+/* === Dashboard Container === */
+.dashboard-container {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #e3f2fd, #ffffff);
+    border-radius: 15px;
+    max-width: 700px;
+    margin: 80px auto;
+    box-shadow: 0px 6px 15px rgba(0, 123, 255, 0.15);
+}
+
+/* === Headings === */
+.dashboard-container h1 {
+    font-size: 28px;
+    color: #0d47a1;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: #1565c0;
+    margin-bottom: 35px;
+}
+
+/* === Buttons Container === */
+.dashboard-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+/* === Common Button Styles === */
+.btn-primary,
+.btn-secondary,
+.logout-btn {
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+/* === Primary Button === */
+.btn-primary {
+    background: #2196f3;
+    color: #fff;
+}
+.btn-primary:hover {
+    background: #1976d2;
+}
+
+/* === Secondary Button === */
+.btn-secondary {
+    background: #64b5f6;
+    color: #fff;
+}
+.btn-secondary:hover {
+    background: #42a5f5;
+}
+
+/* === Logout Button === */
+.logout-btn {
+    display: inline-block;
+    background: #e53935;
+    color: #fff;
+    margin-top: 10px;
+}
+.logout-btn:hover {
+    background: #c62828;
+}
+</style>
+{% endblock %}

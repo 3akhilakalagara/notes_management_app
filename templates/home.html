@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block title %}Home | Notes App{% endblock %}
+
+{% block content %}
+<div class="home-container">
+  <div class="home-content">
+    <h1 class="app-title">Welcome to Notes App</h1>
+    <p class="subtitle">Organize your ideas, save your thoughts, and access them anywhere, anytime.</p>
+
+    <div class="button-group">
+      <a href="{{ url_for('login') }}" class="btn-get-started">🚀 Get Started</a>
+    </div>
+  </div>
+</div>
+
+<style>
+/* === Home Page Container === */
+.home-container {
+  background: linear-gradient(135deg, #e3f2fd, #ffffff);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+/* === Content Section === */
+.home-content {
+  text-align: center;
+  background: #ffffff;
+  padding: 60px 50px;
+  border-radius: 18px;
+  box-shadow: 0px 8px 20px rgba(0, 123, 255, 0.15);
+  max-width: 600px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.home-content:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 10px 25px rgba(0, 123, 255, 0.25);
+}
+
+/* === Headings === */
+.app-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #0d47a1;
+  margin-bottom: 20px;
+}
+
+.subtitle {
+  font-size: 18px;
+  color: #1565c0;
+  margin-bottom: 40px;
+}
+
+/* === Get Started Button === */
+.btn-get-started {
+  display: inline-block;
+  padding: 14px 30px;
+  background-color: #2196f3;
+  color: #fff;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(33, 150, 243, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-get-started:hover {
+  background-color: #1976d2;
+  box-shadow: 0 6px 15px rgba(25, 118, 210, 0.4);
+  transform: scale(1.05);
+}
+
+/* === Responsive Design === */
+@media (max-width: 600px) {
+  .home-content {
+    padding: 40px 25px;
+  }
+  .app-title {
+    font-size: 26px;
+  }
+  .subtitle {
+    font-size: 16px;
+  }
+}
+</style>
+{% endblock %}

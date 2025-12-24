@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+{% block title %}Add Note{% endblock %}
+{% block content %}
+<div class="note-container">
+    <h2> Add a New Note</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('add_note') }}" method="POST" class="note-form">
+        <input type="text" name="title" placeholder="Enter Note Title" required>
+        <textarea name="content" placeholder="Write your note here..." required></textarea>
+        <button type="submit" class="btn-primary">💾 Save Note</button>
+    </form>
+
+    <div class="actions">
+        <a href="{{ url_for('add_note') }}" class="btn-secondary">➕ Add Another Note</a>
+        <a href="{{ url_for('view_notes') }}" class="btn-secondary">📖 View All Notes</a>
+    </div>
+</div>
+
+<style>
+body {
+    background: linear-gradient(to bottom right, #e3f2fd, #bbdefb);
+    font-family: 'Poppins', sans-serif;
+    color: #0d47a1;
+}
+
+/* Note container */
+.note-container {
+    max-width: 600px;
+    margin: 80px auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(33, 150, 243, 0.15);
+    transition: transform 0.3s;
+}
+
+.note-container:hover {
+    transform: translateY(-3px);
+}
+
+.note-container h2 {
+    text-align: center;
+    color: #0d47a1;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+/* Form styles */
+.note-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.note-form input,
+.note-form textarea {
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #90caf9;
+    background: #f8fbff;
+    font-size: 16px;
+    width: 100%;
+    box-sizing: border-box;
+    transition: 0.3s;
+    color: #0d47a1;
+}
+
+.note-form input:focus,
+.note-form textarea:focus {
+    border-color: #2196f3;
+    outline: none;
+    box-shadow: 0 0 8px rgba(33, 150, 243, 0.3);
+}
+
+.note-form textarea {
+    min-height: 140px;
+}
+
+/* Buttons */
+.btn-primary {
+    background: #2196f3;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s, transform 0.2s;
+    font-weight: 500;
+}
+
+.btn-primary:hover {
+    background: #1976d2;
+    transform: scale(1.02);
+}
+
+/* Secondary buttons */
+.actions {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.btn-secondary {
+    background: #bbdefb;
+    color: #0d47a1;
+    padding: 10px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    margin: 6px;
+    transition: 0.3s;
+    display: inline-block;
+    font-weight: 500;
+}
+
+.btn-secondary:hover {
+    background: #90caf9;
+}
+
+/* Flash messages */
+.flash.success {
+    background: #e3fcec;
+    color: #256029;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    text-align: center;
+    font-weight: 500;
+    border: 1px solid #a5d6a7;
+}
+</style>
+{% endblock %}

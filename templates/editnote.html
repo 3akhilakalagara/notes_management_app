@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% block title %}Edit Note{% endblock %}
+{% block content %}
+<div class="edit-note-container">
+    <h2 class="edit-heading">Edit Note</h2>
+
+    <form action="{{ url_for('edit_note', note_id=note[0]) }}" method="POST" class="note-form">
+        <label for="title">Title:</label>
+        <input type="text" name="title" value="{{ note[1] | e }}" required>
+
+        <label for="content">Content:</label>
+        <textarea name="content" rows="8" required>{{ note[2] | e }}</textarea>
+
+        <div class="actions">
+            <button type="submit" class="btn-save">💾 Save Changes</button>
+            <a href="{{ url_for('view_notes') }}" class="btn-cancel">❌ Cancel</a>
+        </div>
+    </form>
+</div>
+
+<style>
+body {
+    background: linear-gradient(to bottom right, #e3f2fd, #bbdefb);
+    font-family: 'Poppins', sans-serif;
+    color: #0d47a1;
+}
+
+/* --- Edit Note Container --- */
+.edit-note-container {
+    max-width: 600px;
+    margin: 80px auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(33, 150, 243, 0.15);
+    border-top: 5px solid #90caf9;
+}
+
+/* --- Heading --- */
+.edit-heading {
+    text-align: center;
+    color: #0d47a1;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+/* --- Form Elements --- */
+.note-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.note-form label {
+    font-weight: 600;
+    color: #1565c0;
+    margin-bottom: 6px;
+}
+
+.note-form input,
+.note-form textarea {
+    padding: 12px;
+    border: 1px solid #90caf9;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    color: #0d47a1;
+}
+
+.note-form input:focus,
+.note-form textarea:focus {
+    border-color: #2196f3;
+    box-shadow: 0 0 10px rgba(33, 150, 243, 0.2);
+    outline: none;
+}
+
+/* --- Actions --- */
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* --- Save Button --- */
+.btn-save {
+    background: #64b5f6;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background 0.3s ease;
+}
+
+.btn-save:hover {
+    background: #1e88e5;
+}
+
+/* --- Cancel Button --- */
+.btn-cancel {
+    background: #ef5350;
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 500;
+    transition: background 0.3s ease;
+}
+
+.btn-cancel:hover {
+    background: #d32f2f;
+}
+</style>
+{% endblock %}
